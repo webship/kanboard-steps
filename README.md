@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/kanboard-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/kanboard-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/kanboard-steps) · [GitHub](https://github.com/webship/kanboard-steps) · [Issues](https://github.com/webship/kanboard-steps/issues) · [Releases](https://github.com/webship/kanboard-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/kanboard-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Kanboard, the open-source Kanban project management software, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what a project's work goes through:
@@ -132,6 +136,16 @@ npx cucumber-js tests/features/tasks.feature     # one feature
 CUCUMBER_TAGS=@board npx cucumber-js             # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/kanboard-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-kanboard`](https://webship.co/docs/webship-workspace/1.0.x/plugins/kanboard) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-kanboard#install).
+
 ## Steps
 
 ### Projects
@@ -206,6 +220,19 @@ own step only.
   scenarios `@js-off`.
 - After three wrong passwords in a row for an account, Kanboard asks for a captcha too, and after six it locks the
   account for 15 minutes; a right login starts the count again. A suite tries a wrong password once.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Kanboard (the build makes them with its own tools).
+
+| User | Role in Kanboard | What they can do |
+| --- | --- | --- |
+| `owner` | Project Manager | Project settings, members, tasks |
+| `member` | Project Member | Creates and moves tasks |
+| `reader` | Project Viewer | Reads only |
+| `stranger` | (no membership) | Refused the project |
+
+Roles as Kanboard documents them: https://docs.kanboard.org/v1/user/users/
 
 ## Test users
 
